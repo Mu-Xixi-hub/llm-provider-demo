@@ -1,0 +1,45 @@
+server:
+  port: 8080
+
+spring:
+  datasource:
+    url: jdbc:h2:mem:llm_demo;MODE=MySQL;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+app:
+  ai:
+    default-provider: mock
+    default-embedding-provider: mock
+    providers:
+      mock:
+        display-name: 本地模拟模型
+        base-url: mock://local
+        api-key: mock-key
+        model: mock-chat
+        embedding-model: mock-embedding
+        embedding-dimensions: 8
+        supports-embedding: true
+        temperature: 0.7
+        enabled: true
+      deepseek:
+        display-name: DeepSeek
+        base-url: https://api.deepseek.com
+        api-key: ${DEEPSEEK_API_KEY:}
+        model: deepseek-chat
+        supports-embedding: false
+        temperature: 0.7
+        enabled: false
+
+logging:
+  level:
+    com.example.llmprovider: INFO
